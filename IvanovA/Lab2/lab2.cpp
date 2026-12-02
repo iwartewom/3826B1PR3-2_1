@@ -1,4 +1,4 @@
-#define _CRT_SECURE_NO_WARNINGS
+﻿#define _CRT_SECURE_NO_WARNINGS
 #include <stdio.h>
 #include <math.h>
 
@@ -10,11 +10,23 @@ int main() {
     printf("Enter string: ");
 
     while (scanf("%99s", s) == 1) {
-        if ((s[0] >= 'a' && s[0] <= 'z') || (s[0] >= 'A' && s[0] <= 'Z')) {
-            word_count++;
+        int has_let = 0, has_num = 0, has_other = 0;
+        for (int i = 0; s[i] != '\0'; i++) {
+            if ((s[i] >= 'a' && s[i] <= 'z') || (s[i] >= 'A' && s[i] <= 'Z'))
+                has_let = 1;
+            else if (s[i] >= '0' && s[i] <= '9')
+                has_num = 1;
+            else
+                has_other = 1;
         }
-        else if (s[0] >= '0' && s[0] <= '9') {
-            number_count++;
+
+        if (!has_other) {
+            if (has_let && !has_num) {
+                word_count++;
+            }
+            else if (has_num && !has_let) {
+                number_count++;
+            }
         }
 
         if (getchar() == '\n') {
